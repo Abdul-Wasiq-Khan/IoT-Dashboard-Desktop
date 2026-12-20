@@ -1,0 +1,1 @@
+"""Qt signal helpers kept separate from the core event bus."""
