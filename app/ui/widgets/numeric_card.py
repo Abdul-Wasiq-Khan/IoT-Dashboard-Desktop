@@ -69,6 +69,8 @@ class NumericCard(QWidget):
             for k in keys:
                 self.key_selector.addItem(k)
             self.key_selector.setCurrentText(self.data_key)
+            if self.key_selector.lineEdit():
+                self.key_selector.lineEdit().setCursorPosition(0)
         finally:
             self._updating = False
 

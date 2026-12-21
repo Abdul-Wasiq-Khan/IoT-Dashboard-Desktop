@@ -1,12 +1,14 @@
 from datetime import datetime, timezone
 
 import pytest
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QHBoxLayout, QWidget
+from matplotlib.backends.backend_qt import NavigationToolbar2QT
 
 from app.models.sensor_reading import SensorReading
 from app.ui.dashboard.dashboard_canvas import DashboardCanvas, DashboardFrame
 from app.ui.dashboard.layout_manager import restore_geometry, widget_geometry
 from app.ui.graphs.graph_widget import GraphWidget
+from app.ui.main_window import _remove_mpl_toolbar
 from app.ui.widgets.numeric_card import NumericCard
 
 
@@ -77,6 +79,22 @@ def test_graph_widget_filters_by_typed_key_name(qtbot):
 
     graph.key_selector.setCurrentText("missing_key")
     assert "No numeric data for key 'missing_key'" in graph.summary_label.text()
+
+
+def test_detaching_graph_toolbar_clears_canvas_reference(qtbot):
+    graph = GraphWidget()
+    qtbot.addWidget(graph)
+    container = QWidget()
+    qtbot.addWidget(container)
+    layout = QHBoxLayout(container)
+    toolbar = NavigationToolbar2QT(graph.canvas, container)
+    layout.addWidget(toolbar)
+
+    _remove_mpl_toolbar(toolbar, layout)
+    qtbot.wait(1)
+
+    assert graph.canvas.toolbar is None
+    graph.figure.clear()
 
 
 def test_dashboard_frame_resizes_from_all_corners(qtbot):

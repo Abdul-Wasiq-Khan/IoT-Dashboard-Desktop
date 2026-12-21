@@ -38,3 +38,25 @@ def test_simulation_receiver_starts_emits_and_stops_cleanly():
     assert {r.sensor for r in received} == {k for k, _ in SCENARIOS["Motor & Power"]}
     sim.stop()
     assert sim.running is False
+
+
+def test_health_monitoring_values_stay_in_physiological_ranges():
+    batch = generate_burst(count=30, scenario="Health Monitoring", device_id="patient-01")
+    by_key: dict[str, list[float]] = {}
+    for reading in batch:
+        by_key.setdefault(reading.sensor, []).append(float(reading.value))
+
+    assert set(by_key.keys()) == {
+        "heart_rate",
+        "spo2",
+        "body_temp",
+        "systolic_bp",
+        "diastolic_bp",
+        "resp_rate",
+    }
+    assert all(48.0 <= v <= 165.0 for v in by_key["heart_rate"])
+    assert all(89.0 <= v <= 100.0 for v in by_key["spo2"])
+    assert all(35.5 <= v <= 40.2 for v in by_key["body_temp"])
+    assert all(90.0 <= v <= 175.0 for v in by_key["systolic_bp"])
+    assert all(55.0 <= v <= 115.0 for v in by_key["diastolic_bp"])
+    assert all(9.0 <= v <= 32.0 for v in by_key["resp_rate"])

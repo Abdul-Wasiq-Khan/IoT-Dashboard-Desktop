@@ -48,6 +48,19 @@ def test_sample_dashboard_json_loads_cleanly():
     assert dashboard.widgets[0].data_sources[0]["sensor"] == "temperature"
 
 
+def test_health_monitoring_dashboard_json_loads_cleanly():
+    from pathlib import Path
+
+    from app.storage.json_storage import load_dashboard
+
+    path = Path(__file__).resolve().parents[1] / "dashboards" / "health_monitoring_dashboard.json"
+    dashboard = load_dashboard(path)
+    assert dashboard.name == "Health Monitoring Dashboard"
+    assert len(dashboard.widgets) == 8
+    sensors = {w.data_sources[0]["sensor"] for w in dashboard.widgets if w.data_sources}
+    assert {"heart_rate", "spo2", "body_temp", "systolic_bp", "resp_rate"} <= sensors
+
+
 def test_load_dashboard_defaults_missing_schema_version(tmp_path):
     import json
     from datetime import datetime, timezone

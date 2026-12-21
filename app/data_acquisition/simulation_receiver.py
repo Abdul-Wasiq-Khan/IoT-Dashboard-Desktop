@@ -31,6 +31,14 @@ SCENARIOS = {
         ("co2", "ppm"),
         ("pressure", "hPa"),
     ],
+    "Health Monitoring": [
+        ("heart_rate", "bpm"),
+        ("spo2", "%"),
+        ("body_temp", "C"),
+        ("systolic_bp", "mmHg"),
+        ("diastolic_bp", "mmHg"),
+        ("resp_rate", "rpm"),
+    ],
 }
 
 
@@ -49,6 +57,24 @@ def generate_tick_readings(
             ("voltage", round(24.0 + 0.4 * math.cos(tick / 9.0) + random.uniform(-0.05, 0.05), 2), "V"),
             ("vibration", round(max(0.05, 0.35 + 0.18 * abs(math.sin(tick / 3.0)) + random.uniform(-0.04, 0.06)), 3), "g"),
             ("temperature", round(42.0 + 6.5 * math.sin(tick / 11.0) + random.uniform(-0.4, 0.4), 2), "C"),
+        ]
+    elif scenario == "Health Monitoring":
+        # Realistic resting-to-active vital signs with smooth physiological correlation
+        activity = 0.5 + 0.5 * math.sin(tick / 14.0)
+        brief_alert = random.random() < 0.08
+        hr = 68.0 + 18.0 * activity + (random.uniform(14, 24) if brief_alert else random.uniform(-2.2, 2.2))
+        spo2 = 98.4 - 0.8 * activity - (random.uniform(2.2, 4.0) if brief_alert else random.uniform(0.0, 0.5))
+        body_temp = 36.6 + 0.35 * activity + (random.uniform(0.5, 0.9) if brief_alert else random.uniform(-0.08, 0.08))
+        systolic = 114.0 + 14.0 * activity + (hr - 72.0) * 0.25 + random.uniform(-2.0, 2.0)
+        diastolic = 74.0 + 8.0 * activity + random.uniform(-1.5, 1.5)
+        resp_rate = 14.0 + 4.0 * activity + random.uniform(-0.6, 0.6)
+        values = [
+            ("heart_rate", round(max(48.0, min(165.0, hr)), 1), "bpm"),
+            ("spo2", round(max(89.0, min(100.0, spo2)), 1), "%"),
+            ("body_temp", round(max(35.5, min(40.2, body_temp)), 2), "C"),
+            ("systolic_bp", round(max(90.0, min(175.0, systolic)), 1), "mmHg"),
+            ("diastolic_bp", round(max(55.0, min(115.0, diastolic)), 1), "mmHg"),
+            ("resp_rate", round(max(9.0, min(32.0, resp_rate)), 1), "rpm"),
         ]
     elif scenario == "Spike Test":
         spike = random.random() < 0.18

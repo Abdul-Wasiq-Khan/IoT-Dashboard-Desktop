@@ -292,6 +292,13 @@ QStatusBar {
 """
 
 
+def _remove_mpl_toolbar(toolbar: NavigationToolbar2QT, toolbar_slot: QHBoxLayout) -> None:
+    if toolbar.canvas.toolbar is toolbar:
+        toolbar.canvas.toolbar = None
+    toolbar_slot.removeWidget(toolbar)
+    toolbar.deleteLater()
+
+
 class ReadingBridge(QObject):
     readings_received = Signal(list)
     status_received = Signal(str)
@@ -869,8 +876,7 @@ class MainWindow(QMainWindow):
     @Slot(object)
     def _on_frame_selected(self, frame: DashboardFrame | None) -> None:
         if self._active_mpl_toolbar is not None:
-            self.mpl_toolbar_slot.removeWidget(self._active_mpl_toolbar)
-            self._active_mpl_toolbar.deleteLater()
+            _remove_mpl_toolbar(self._active_mpl_toolbar, self.mpl_toolbar_slot)
             self._active_mpl_toolbar = None
         self._active_graph = None
 

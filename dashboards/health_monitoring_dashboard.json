@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "dashboard_id": "health-monitoring-01",
+  "name": "Health Monitoring Dashboard",
+  "created_at": "2026-12-21T06:28:00+00:00",
+  "updated_at": "2026-12-21T06:28:00+00:00",
+  "widgets": [
+    {
+      "widget_id": "widget-1",
+      "widget_type": "numeric_card",
+      "title": "Heart Rate",
+      "geometry": { "x": 18, "y": 18, "width": 250, "height": 160 },
+      "data_sources": [{ "device_id": "", "sensor": "heart_rate" }],
+      "axes": {},
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {},
+      "display": {}
+    },
+    {
+      "widget_id": "widget-2",
+      "widget_type": "gauge",
+      "title": "SpO2",
+      "geometry": { "x": 286, "y": 18, "width": 250, "height": 160 },
+      "data_sources": [{ "device_id": "", "sensor": "spo2" }],
+      "axes": {},
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {},
+      "display": { "minimum": 85, "maximum": 100 }
+    },
+    {
+      "widget_id": "widget-3",
+      "widget_type": "numeric_card",
+      "title": "Body Temp",
+      "geometry": { "x": 554, "y": 18, "width": 250, "height": 160 },
+      "data_sources": [{ "device_id": "", "sensor": "body_temp" }],
+      "axes": {},
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {},
+      "display": {}
+    },
+    {
+      "widget_id": "widget-4",
+      "widget_type": "numeric_card",
+      "title": "Resp Rate",
+      "geometry": { "x": 822, "y": 18, "width": 250, "height": 160 },
+      "data_sources": [{ "device_id": "", "sensor": "resp_rate" }],
+      "axes": {},
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {},
+      "display": {}
+    },
+    {
+      "widget_id": "widget-5",
+      "widget_type": "line_graph",
+      "title": "Heart Rate Trend",
+      "geometry": { "x": 18, "y": 196, "width": 520, "height": 340 },
+      "data_sources": [{ "device_id": "", "sensor": "heart_rate" }],
+      "axes": { "x_field": "timestamp", "y_field": "value" },
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {
+        "mean": true,
+        "minimum": false,
+        "maximum": true,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": { "bins": 0 }
+    },
+    {
+      "widget_id": "widget-6",
+      "widget_type": "area_chart",
+      "title": "SpO2 Oxygen Saturation",
+      "geometry": { "x": 554, "y": 196, "width": 518, "height": 340 },
+      "data_sources": [{ "device_id": "", "sensor": "spo2" }],
+      "axes": { "x_field": "timestamp", "y_field": "value" },
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {
+        "mean": true,
+        "minimum": true,
+        "maximum": false,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": { "bins": 0 }
+    },
+    {
+      "widget_id": "widget-7",
+      "widget_type": "histogram",
+      "title": "Body Temperature Distribution",
+      "geometry": { "x": 18, "y": 554, "width": 520, "height": 330 },
+      "data_sources": [{ "device_id": "", "sensor": "body_temp" }],
+      "axes": { "x_field": "timestamp", "y_field": "value" },
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {
+        "mean": true,
+        "minimum": false,
+        "maximum": false,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": { "bins": 0 }
+    },
+    {
+      "widget_id": "widget-8",
+      "widget_type": "line_graph",
+      "title": "Systolic Blood Pressure",
+      "geometry": { "x": 554, "y": 554, "width": 518, "height": 330 },
+      "data_sources": [{ "device_id": "", "sensor": "systolic_bp" }],
+      "axes": { "x_field": "timestamp", "y_field": "value" },
+      "time_range": { "mode": "live", "start": null, "end": null },
+      "analysis": {
+        "mean": true,
+        "minimum": false,
+        "maximum": true,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": { "bins": 0 }
+    }
+  ]
+}
