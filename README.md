@@ -1,6 +1,6 @@
 # IoT Dashboard Builder
 
-A local-first PySide6 desktop application for live sensor readings, dashboards, CSV/JSON import and export, SQLite storage, ESP32 acquisition, optional MongoDB synchronisation, and simulation.
+A local-first PySide6 dashboard creator for ESP32 sensor data, with configurable charts, CSV/JSON import and export, SQLite storage, and optional MongoDB synchronisation.
 
 ## Requirements
 
@@ -21,15 +21,22 @@ python main.py
 
 ## Features
 
-- Simulator for temperature and humidity
+- Blank dashboard canvas; add and configure chart components from the sidebar or Dashboard menu
+- Resize dashboard components by dragging any corner handle
+- Line, scatter, bar, pie, histogram, and cumulative-frequency charts
+- Graph settings for data sources, axes, time ranges, statistics, and rate-of-change overlays
 - Serial-port JSON/JSON-lines ingestion
 - Flask Wi-Fi HTTP receiver at `http://127.0.0.1:8765/api/readings`
 - BLE notifications through a configured device address and characteristic UUID
 - SQLite local persistence
-- Live line graph and numeric, gauge, statistics, and alert widgets
+- Numeric, gauge, statistics, and alert widgets
 - Dashboard JSON save/load
 - CSV export and verified CSV archiving
 - Optional MongoDB upload/synchronisation using OS keyring credentials
+
+The simulator is not exposed in the current dashboard-builder UI. MongoDB Atlas
+connections use a MongoDB connection URI rather than an Atlas API key; the URI
+is stored using the operating-system keyring.
 
 ## ESP32 Firmware
 

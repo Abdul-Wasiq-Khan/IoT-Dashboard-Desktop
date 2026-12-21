@@ -11,13 +11,27 @@ from app.ui.graphs.graph_widget import GraphWidget
 
 
 def create_widget(model: WidgetModel) -> QWidget:
+    if model.widget_type in GraphWidget.CHART_TYPES:
+        widget = GraphWidget(model.title, model.widget_type)
+        widget.setProperty("widget_type", model.widget_type)
+        return widget
     if model.widget_type == "gauge":
         display = model.display
-        return GaugeWidget(model.title, float(display.get("minimum", 0)), float(display.get("maximum", 100)))
+        widget = GaugeWidget(model.title, float(display.get("minimum", 0)), float(display.get("maximum", 100)))
+        widget.setProperty("widget_type", model.widget_type)
+        return widget
     if model.widget_type == "numeric_card":
-        return NumericCard(model.title)
+        widget = NumericCard(model.title)
+        widget.setProperty("widget_type", model.widget_type)
+        return widget
     if model.widget_type == "statistics":
-        return StatisticsWidget(model.title)
+        widget = StatisticsWidget(model.title)
+        widget.setProperty("widget_type", model.widget_type)
+        return widget
     if model.widget_type == "alert":
-        return AlertWidget(model.title)
-    return GraphWidget(model.title)
+        widget = AlertWidget(model.title)
+        widget.setProperty("widget_type", model.widget_type)
+        return widget
+    widget = GraphWidget(model.title, "line_graph")
+    widget.setProperty("widget_type", "line_graph")
+    return widget

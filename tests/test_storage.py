@@ -33,3 +33,39 @@ def test_dashboard_repository_round_trip(tmp_path):
     assert loaded.name == "Test"
     assert "dashboard-test" in repository.list_dashboards()
     repository.close()
+
+
+def test_sample_dashboard_json_loads_cleanly():
+    from pathlib import Path
+
+    from app.storage.json_storage import load_dashboard
+
+    sample_path = Path(__file__).resolve().parents[1] / "dashboards" / "sample_dashboard.json"
+    dashboard = load_dashboard(sample_path)
+    assert dashboard.name == "Lab Sensors Dashboard"
+    assert len(dashboard.widgets) == 4
+    assert dashboard.widgets[0].widget_type == "line_graph"
+    assert dashboard.widgets[0].data_sources[0]["sensor"] == "temperature"
+
+
+def test_load_dashboard_defaults_missing_schema_version(tmp_path):
+    import json
+    from datetime import datetime, timezone
+
+    from app.storage.json_storage import load_dashboard
+
+    path = tmp_path / "custom.json"
+    now = datetime.now(timezone.utc).isoformat()
+    path.write_text(
+        json.dumps({
+            "dashboard_id": "custom-1",
+            "name": "Custom",
+            "created_at": now,
+            "updated_at": now,
+            "widgets": [],
+        }),
+        encoding="utf-8",
+    )
+    loaded = load_dashboard(path)
+    assert loaded.schema_version == 1
+    assert loaded.name == "Custom"

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "dashboard_id": "sample-lab-sensors-01",
+  "name": "Lab Sensors Dashboard",
+  "created_at": "2026-12-21T04:00:00+00:00",
+  "updated_at": "2026-12-21T04:00:00+00:00",
+  "widgets": [
+    {
+      "widget_id": "widget-1",
+      "widget_type": "line_graph",
+      "title": "Temperature Trend",
+      "geometry": {
+        "x": 18,
+        "y": 18,
+        "width": 520,
+        "height": 340
+      },
+      "data_sources": [
+        {
+          "device_id": "",
+          "sensor": "temperature"
+        }
+      ],
+      "axes": {
+        "x_field": "timestamp",
+        "y_field": "value"
+      },
+      "time_range": {
+        "mode": "live",
+        "start": null,
+        "end": null
+      },
+      "analysis": {
+        "mean": true,
+        "minimum": false,
+        "maximum": true,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": {
+        "bins": 0
+      }
+    },
+    {
+      "widget_id": "widget-2",
+      "widget_type": "histogram",
+      "title": "Temperature Histogram",
+      "geometry": {
+        "x": 556,
+        "y": 18,
+        "width": 520,
+        "height": 340
+      },
+      "data_sources": [
+        {
+          "device_id": "",
+          "sensor": "temperature"
+        }
+      ],
+      "axes": {
+        "x_field": "timestamp",
+        "y_field": "value"
+      },
+      "time_range": {
+        "mode": "live",
+        "start": null,
+        "end": null
+      },
+      "analysis": {
+        "mean": true,
+        "minimum": false,
+        "maximum": false,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": {
+        "bins": 0
+      }
+    },
+    {
+      "widget_id": "widget-3",
+      "widget_type": "cumulative_frequency",
+      "title": "Humidity Cumulative Frequency",
+      "geometry": {
+        "x": 18,
+        "y": 376,
+        "width": 520,
+        "height": 340
+      },
+      "data_sources": [
+        {
+          "device_id": "",
+          "sensor": "humidity"
+        }
+      ],
+      "axes": {
+        "x_field": "timestamp",
+        "y_field": "value"
+      },
+      "time_range": {
+        "mode": "live",
+        "start": null,
+        "end": null
+      },
+      "analysis": {
+        "mean": false,
+        "minimum": false,
+        "maximum": false,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": {
+        "bins": 0
+      }
+    },
+    {
+      "widget_id": "widget-4",
+      "widget_type": "pie_chart",
+      "title": "Sensor Key Breakdown",
+      "geometry": {
+        "x": 556,
+        "y": 376,
+        "width": 520,
+        "height": 340
+      },
+      "data_sources": [
+        {
+          "device_id": "",
+          "sensor": ""
+        }
+      ],
+      "axes": {
+        "x_field": "timestamp",
+        "y_field": "value"
+      },
+      "time_range": {
+        "mode": "live",
+        "start": null,
+        "end": null
+      },
+      "analysis": {
+        "mean": false,
+        "minimum": false,
+        "maximum": false,
+        "standard_deviation": false,
+        "rate_of_change": false
+      },
+      "display": {
+        "bins": 0
+      }
+    }
+  ]
+}

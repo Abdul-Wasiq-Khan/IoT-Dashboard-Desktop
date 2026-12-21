@@ -1,5 +1,5 @@
 from app.core.exceptions import ValidationError
-from app.data_processing.data_normalizer import normalize_message
+from app.data_processing.data_normalizer import normalize_message, parse_payload_text
 
 
 def test_normalizes_legacy_single_reading():
@@ -45,3 +45,32 @@ def test_batch_inherits_envelope_timestamp():
         "wifi",
     )
     assert readings[0].device_timestamp is not None
+
+
+def test_parses_python_dict_literal_and_flattens_nested_keys():
+    payload = parse_payload_text("{'temperature': 25.4, 'humidity': 58, 'battery': {'voltage': 3.92}}")
+    readings = normalize_message(
+        payload,
+        "import",
+        allow_default_device=True,
+        default_device_id="lab-01",
+        allow_flat_dict=True,
+    )
+    by_key = {r.sensor: r.value for r in readings}
+    assert by_key == {"temperature": 25.4, "humidity": 58, "battery.voltage": 3.92}
+
+
+def test_normalizes_list_of_flat_dicts():
+    payload = [
+        {"temperature": 22.0, "pressure": 1012.5},
+        {"temperature": 23.1, "pressure": 1013.0},
+    ]
+    readings = normalize_message(
+        payload,
+        "import",
+        allow_default_device=True,
+        default_device_id="batch-01",
+        allow_flat_dict=True,
+    )
+    assert len(readings) == 4
+    assert {r.sensor for r in readings} == {"temperature", "pressure"}
